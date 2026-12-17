@@ -11,3 +11,7 @@
 
 The scripts use `--webpack` because Windows Application Control blocks Next's native compiler on the
 original PC; `@next/swc-wasm-nodejs` is the fallback compiler.
+
+## Live site
+
+https://harsh4228.github.io/AeonGlobal/ is rebuilt automatically on every push to `main`.

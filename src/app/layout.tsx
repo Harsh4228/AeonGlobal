@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: "Prime Technocast | Aluminium Glass Door Handles", template: "%s | Prime Technocast" },
   description: "Sculpted cast aluminium pull handles for glass doors: lion, peacock, deer, horse and ornate designs in antique and polished finishes.",
-  openGraph: { siteName: site.name, type: "website", images: ["/products/dhanush.jpg"] },
+  openGraph: { siteName: site.name, type: "website", images: [`${site.url}/products/dhanush.jpg`] },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

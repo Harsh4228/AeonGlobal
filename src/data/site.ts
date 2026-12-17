@@ -1,3 +1,6 @@
+// Set only when the site is served from a sub-folder, such as GitHub Pages.
+export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export const site = {
   name: "Prime Technocast",
   contact: "Parthiv Hirpara",
@@ -13,7 +16,7 @@ export const site = {
     (process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL
       ? `https://${process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL}`
       : "http://localhost:3000"),
-  catalogue: "/prime-technocast-catalogue.pdf",
+  catalogue: `${basePath}/prime-technocast-catalogue.pdf`,
 };
 
 export const waLink = (text: string) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;

@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${p.name} glass door handle`,
     description: `${p.summary} Sizes: ${p.sizes.map((s) => s.label).join(", ")}.`,
     alternates: { canonical: `/products/${p.slug}` },
-    openGraph: { images: [p.photos[0].src] },
+    openGraph: { images: [new URL(p.photos[0].src, site.url).href] },
   };
 }
 

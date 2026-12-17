@@ -20,7 +20,7 @@ export default function Catalogue() {
     const next = new URLSearchParams(window.location.search);
     if (value) next.set(key, value); else next.delete(key);
     const qs = next.toString();
-    window.history.replaceState(null, "", qs ? `/products?${qs}` : "/products");
+    window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
   };
 
   const needle = q.trim().toLowerCase();
@@ -64,7 +64,7 @@ export default function Catalogue() {
       ) : (
         <div className="empty">
           <p>No design matches these filters.</p>
-          <button type="button" className="btn" onClick={() => window.history.replaceState(null, "", "/products")}>Clear filters</button>
+          <button type="button" className="btn" onClick={() => window.history.replaceState(null, "", window.location.pathname)}>Clear filters</button>
         </div>
       )}
     </>

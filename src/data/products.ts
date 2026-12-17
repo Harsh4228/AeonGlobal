@@ -1,5 +1,7 @@
 // Names, sizes and weights come from the printed catalogue. The five colours were given by the client.
 
+import { basePath } from "./site";
+
 export const finishes = {
   gold: { name: "Gold", swatch: "linear-gradient(135deg,#fff0a8,#dba728 55%,#8a5f06)", note: "Bright yellow gold." },
   "rose-gold": { name: "Rose Gold", swatch: "linear-gradient(135deg,#ffd9c4,#c98466 55%,#8a4f39)", note: "Warm pink-gold." },
@@ -20,7 +22,7 @@ export type Product = {
   summary: string; sizes: Size[]; finishes: FinishId[]; photos: Photo[];
 };
 
-const img = (file: string, w: number, h: number, alt: string): Photo => ({ src: `/products/${file}.jpg`, w, h, alt });
+const img = (file: string, w: number, h: number, alt: string): Photo => ({ src: `${basePath}/products/${file}.jpg`, w, h, alt });
 const mm = (length: number, weight: number): Size => ({ label: `${length} mm`, length, weight });
 
 export const products: Product[] = [

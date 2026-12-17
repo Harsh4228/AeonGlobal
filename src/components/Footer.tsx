@@ -1,29 +1,31 @@
 import Link from "next/link";
-import { site, waLink } from "@/data/site";
+import type { Category, Settings } from "@/lib/types";
+import { formatPhone, waLink } from "@/lib/util";
 
-export default function Footer() {
+export default function Footer({ settings: s, categories }: { settings: Settings; categories: Category[] }) {
   return (
     <footer className="footer">
       <div className="wrap footer-grid">
         <div>
-          <p className="logo">Prime <span>Technocast</span></p>
-          <p>Cast aluminium pull handles for glass doors. Since {site.since}.</p>
-          <address>{site.address}</address>
+          <p className="logo">{s.businessName}</p>
+          {s.since && <p>Since {s.since}.</p>}
+          <address>{s.address}</address>
         </div>
         <div>
           <h2>Explore</h2>
-          <Link href="/products">Collection</Link>
-          <Link href="/finishes">Finishes</Link>
-          <a href={site.catalogue} download>Download catalogue (PDF)</a>
+          {categories.filter((c) => !c.parentId).map((c) => <Link key={c.id} href={`/products?category=${c.slug}`}>{c.name}</Link>)}
+          <Link href="/finishes">Colours</Link>
+          <Link href="/catalogue">Catalogue (save as PDF)</Link>
         </div>
         <div>
           <h2>Talk to us</h2>
-          <p>{site.contact}</p>
-          <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a>
-          <a href={waLink("Hello Prime Technocast, I would like to know more about your door handles.")} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <p>{s.contact}</p>
+          <a href={`tel:${s.phone}`}>{formatPhone(s)}</a>
+          <a href={waLink(s.whatsapp, `Hello ${s.businessName}, I would like to know more about your products.`)} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          {s.email && <a href={`mailto:${s.email}`}>{s.email}</a>}
         </div>
       </div>
-      <p className="wrap fine">© {new Date().getFullYear()} {site.name} · GSTIN {site.gstin}</p>
+      <p className="wrap fine">© {new Date().getFullYear()} {s.businessName}{s.gstin && ` · GSTIN ${s.gstin}`}</p>
     </footer>
   );
 }

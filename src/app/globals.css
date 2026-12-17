@@ -145,7 +145,7 @@ th{color:var(--muted);width:55%}
 }
 @media (max-width:600px){
   .header-row{flex-wrap:wrap;gap:8px;padding-block:10px}
-  .header nav{order:3;width:100%;margin:0;gap:22px}
+  .header nav{order:3;width:100%;margin:0;gap:4px 16px;flex-wrap:wrap}
   .enquiry-link{margin-left:auto}
   .section{padding-block:48px}
   .grid{gap:12px}
@@ -156,3 +156,32 @@ th{color:var(--muted);width:55%}
   .lines li{grid-template-columns:64px 1fr}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.announce{background:var(--brass);color:var(--ink);text-align:center;font-size:.85rem;padding:4px 12px}
+.card>a{text-decoration:none;display:block;flex:1}
+.compare-check{display:flex;align-items:center;gap:6px;padding:0 16px 12px;font-size:.8rem;color:var(--muted);cursor:pointer}
+.compare-check input{min-height:0}
+.price{font:500 1.4rem var(--serif)}
+.trap{position:absolute;left:-9999px}
+.ranges{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.range{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--ink2);color:#fff;text-decoration:none}
+.range img{object-fit:cover}
+.range span{position:absolute;inset:auto 0 0;padding:40px 18px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));display:flex;justify-content:space-between;align-items:baseline;font-size:.85rem}
+.range strong{font:500 1.4rem var(--serif)}
+.scroll-x{overflow-x:auto}
+.compare{min-width:520px;table-layout:fixed}
+.compare th,.compare td{padding:12px 10px;vertical-align:top;width:auto}
+.compare thead th{color:var(--ink);text-align:center}
+.compare thead a,.compare thead button{display:block;margin:4px auto 0}
+.compare-img{position:relative;height:220px}
+.compare-img img{object-fit:contain}
+.sheet-item{border-top:1px solid var(--line);padding-block:24px;break-inside:avoid}
+.sheet-item h2{margin:0}
+.sheet-photos{display:flex;gap:12px;margin-block:12px}
+.sheet-photos div{position:relative;flex:1;height:340px}
+.sheet-photos img{object-fit:contain}
+@media print{
+  .header,.footer,.no-print,.skip{display:none!important}
+  body{background:#fff}
+  .sheet{width:100%;padding:0}
+}

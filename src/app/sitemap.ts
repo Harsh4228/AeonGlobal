@@ -1,9 +1,8 @@
 import type { MetadataRoute } from "next";
-import { products } from "@/data/products";
-import { site } from "@/data/site";
+import { getCatalog } from "@/lib/data";
+import { siteUrl } from "@/lib/util";
 
-export const dynamic = "force-static";
-
-export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", "/products", "/finishes", "/contact", ...products.map((p) => `/products/${p.slug}`)].map((path) => ({ url: `${site.url}${path}` }));
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const { products } = await getCatalog();
+  return ["", "/products", "/finishes", "/catalogue", "/contact", ...products.map((p) => `/products/${p.slug}`)].map((path) => ({ url: `${siteUrl()}${path}` }));
 }

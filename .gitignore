@@ -3,7 +3,8 @@ node_modules
 *.tsbuildinfo
 .env*.local
 out
-data
+/data
 .env
 .vercel
 .env*
+!.env.example

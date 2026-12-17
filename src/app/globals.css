@@ -185,3 +185,19 @@ th{color:var(--muted);width:55%}
   body{background:#fff}
   .sheet{width:100%;padding:0}
 }
+
+/* Finishing touches */
+.btn{transition:filter .2s,translate .2s,box-shadow .2s}
+.btn:hover{translate:0 -2px;box-shadow:0 10px 22px -12px rgba(40,25,10,.6)}
+.header nav a{position:relative;padding-block:4px;opacity:.85}
+.header nav a::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--brass);scale:0 1;transition:scale .25s}
+.header nav a:hover,.header nav a[aria-current]{opacity:1}
+.header nav a:hover::after,.header nav a[aria-current]::after{scale:1 1}
+.card,.finish-grid li,.range{border-radius:16px}
+input,select,textarea{transition:border-color .2s,box-shadow .2s}
+input:not([type=checkbox]):focus,select:focus,textarea:focus{outline:0;border-color:var(--brass);box-shadow:0 0 0 3px rgba(196,154,85,.28)}
+::selection{background:var(--brass);color:var(--ink)}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:9;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#1faa53;color:#fff;box-shadow:0 10px 26px -8px rgba(0,0,0,.45);transition:scale .2s}
+.wa-float:hover{scale:1.08}
+.footer{padding-bottom:96px}
+@media print{.wa-float{display:none}}

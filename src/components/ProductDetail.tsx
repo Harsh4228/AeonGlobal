@@ -87,11 +87,11 @@ export default function ProductDetail({ product: p }: { product: Product }) {
           <p className="price">{size.price || "Ask for price"}</p>
 
           <fieldset>
-            <legend>Size</legend>
+            <legend>{p.sizes.every((s) => s.label === `${s.weight} g`) ? "Weight" : "Size"}</legend>
             <div className="chips">
               {p.sizes.map((s, i) => (
                 <button key={s.label} type="button" aria-pressed={i === sizeIndex} onClick={() => { setSizeIndex(i); setAdded(false); }}>
-                  {s.label} {s.weight && <small>{s.weight} g</small>}
+                  {s.label} {s.weight && s.label !== `${s.weight} g` && <small>{s.weight} g</small>}
                 </button>
               ))}
             </div>

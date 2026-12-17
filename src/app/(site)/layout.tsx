@@ -9,8 +9,8 @@ import { waLink } from "@/lib/util";
 export async function generateMetadata(): Promise<Metadata> {
   const { businessName } = await getSettings();
   return {
-    title: { default: `${businessName} | Door Handles`, template: `%s | ${businessName}` },
-    description: `${businessName}: cast door handles and hardware, with sizes, colours and enquiry online.`,
+    title: { default: `${businessName} | Door Handles & Curtain Fittings`, template: `%s | ${businessName}` },
+    description: `${businessName}: cast door handles, curtain fittings and hardware, with sizes, colours and enquiry online.`,
     openGraph: { siteName: businessName, type: "website" },
   };
 }

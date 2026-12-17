@@ -65,7 +65,7 @@ export async function saveProduct(_: State, form: FormData): Promise<State> {
       .filter((s) => s.label);
     photos = (JSON.parse(text(form, "photos", 30000)) as Photo[])
       .filter((p) => ownSrc(p.src))
-      .map((p) => ({ src: p.src, alt: String(p.alt ?? "").slice(0, 200) || `${name} handle`, colour: Number(p.colour) || undefined }));
+      .map((p) => ({ src: p.src, alt: String(p.alt ?? "").slice(0, 200) || name, colour: Number(p.colour) || undefined }));
   } catch {
     return { error: "The form data was not readable. Reload the page and try again." };
   }
@@ -194,6 +194,8 @@ export async function saveSettings(_: State, form: FormData): Promise<State> {
   for (const key of Object.keys(next) as (keyof Settings)[]) if (form.has(key)) next[key] = text(form, key, 500);
   next.phone = next.phone.replace(/\s/g, "");
   next.whatsapp = next.whatsapp.replace(/\D/g, "");
+  next.phone2 = next.phone2.replace(/\s/g, "");
+  if (next.phone2 && !/^\+\d{10,15}$/.test(next.phone2)) return { error: "Enter the second phone with country code, or leave it empty." };
   if (!next.businessName) return { error: "Business name cannot be empty." };
   if (!/^\+\d{10,15}$/.test(next.phone)) return { error: "Enter the phone number with country code, for example +917984240411." };
   if (!/^\d{10,15}$/.test(next.whatsapp)) return { error: "Enter the WhatsApp number with country code." };

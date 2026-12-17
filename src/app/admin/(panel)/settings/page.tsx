@@ -6,7 +6,7 @@ import { saveSettings } from "../../actions";
 
 const groups: [string, [keyof Settings, string][]][] = [
   ["Business", [["businessName", "Business name"], ["contact", "Contact person"], ["legalName", "Legal name (GST)"], ["gstin", "GSTIN"], ["since", "Since (year)"], ["address", "Address"]]],
-  ["Contact", [["phone", "Phone with country code"], ["whatsapp", "WhatsApp with country code"], ["email", "Email"]]],
+  ["Contact", [["phone", "Phone with country code"], ["whatsapp", "WhatsApp with country code"], ["email", "Email"], ["contact2", "Second contact name"], ["phone2", "Second phone with country code"]]],
   ["Home page", [["announcement", "Announcement bar (empty = hidden)"], ["heroEyebrow", "Small line above heading"], ["heroTitle", "Heading"], ["heroHighlight", "Highlighted word"], ["heroText", "Text under heading"]]],
 ];
 

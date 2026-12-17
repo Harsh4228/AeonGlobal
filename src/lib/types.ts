@@ -14,6 +14,7 @@ export type Product = {
 export type Settings = {
   businessName: string; contact: string; legalName: string; gstin: string; address: string; since: string;
   phone: string; whatsapp: string; email: string;
+  contact2: string; phone2: string;
   heroEyebrow: string; heroTitle: string; heroHighlight: string; heroText: string; announcement: string;
 };
 export type EnquiryStatus = "new" | "contacted" | "won" | "lost";

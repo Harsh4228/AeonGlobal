@@ -13,6 +13,7 @@ export default async function ContactPage() {
       <h1>Contact</h1>
       <p className="lead">For prices, availability, bulk supply or dealership, speak to {s.contact}.</p>
       <p className="big"><a href={`tel:${s.phone}`}>{formatPhone(s)}</a></p>
+      {s.phone2 && <p>{s.contact2}: <a href={`tel:${s.phone2}`}>{formatPhone({ phone: s.phone2 })}</a></p>}
       <div className="actions">
         <a className="btn" href={waLink(s.whatsapp, `Hello ${s.contact}, I have an enquiry.`)} target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
         <a className="btn ghost" href={`tel:${s.phone}`}>Call now</a>

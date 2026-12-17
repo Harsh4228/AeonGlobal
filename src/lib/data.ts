@@ -13,7 +13,9 @@ async function all<T>(name: string, sort: Record<string, 1 | -1> = { sort: 1, na
 
 export const getSettings = cache(async () => {
   await connection();
-  return (await getSetting<Settings>("site"))!;
+  // Fields added after the first set-up start out empty.
+  const site = (await getSetting<Settings>("site"))!;
+  return { ...site, contact2: site.contact2 ?? "", phone2: site.phone2 ?? "" };
 });
 export const getCategories = cache(() => all<Category>("categories"));
 export const getColours = cache(() => all<Colour>("colours"));

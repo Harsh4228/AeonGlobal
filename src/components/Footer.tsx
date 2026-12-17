@@ -22,6 +22,7 @@ export default function Footer({ settings: s, categories }: { settings: Settings
           <p>{s.contact}</p>
           <a href={`tel:${s.phone}`}>{formatPhone(s)}</a>
           <a href={waLink(s.whatsapp, `Hello ${s.businessName}, I would like to know more about your products.`)} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          {s.phone2 && <a href={`tel:${s.phone2}`}>{s.contact2} {formatPhone({ phone: s.phone2 })}</a>}
           {s.email && <a href={`mailto:${s.email}`}>{s.email}</a>}
         </div>
       </div>

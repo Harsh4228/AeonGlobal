@@ -35,7 +35,7 @@ export async function seed(db: Db) {
   await db.collection<{ _id: string; value: unknown }>("settings").updateOne(
     { _id: "site" },
     { $setOnInsert: { value: {
-      businessName: site.name, contact: site.contact, legalName: site.legalName, gstin: site.gstin,
+      businessName: site.name, contact: site.contact, contact2: "", phone2: "", legalName: site.legalName, gstin: site.gstin,
       address: site.address, since: String(site.since), phone: site.phone, whatsapp: site.whatsapp, email: "",
       heroEyebrow: "Rajkot · Cast aluminium", heroTitle: "The first thing every guest", heroHighlight: "touches.",
       heroText: "Lions, peacocks, stags and carved flowers, cast as door handles. Choose a design, pick a size and colour, and send us your enquiry.",

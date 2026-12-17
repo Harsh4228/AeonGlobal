@@ -201,3 +201,4 @@ input:not([type=checkbox]):focus,select:focus,textarea:focus{outline:0;border-co
 .wa-float:hover{scale:1.08}
 .footer{padding-bottom:96px}
 @media print{.wa-float{display:none}}
+.range span{flex-direction:column;align-items:flex-start;gap:0}

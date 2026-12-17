@@ -14,3 +14,10 @@ export const categoryPath = (categories: Category[], id: number) => {
   return [categories.find((c) => c.id === own?.parentId)?.name, own?.name].filter(Boolean).join(" › ");
 };
 export const formatPhone = (s: Pick<Settings, "phone">) => s.phone.replace(/^\+91(\d{5})(\d{5})$/, "+91 $1 $2");
+
+/** Returns what is wrong with a new password, or an empty string. */
+export const passwordProblem = (p: string) =>
+  p.length < 8 ? "Use at least 8 characters."
+  : p.length > 128 ? "Use 128 characters or fewer."
+  : !/[a-z]/i.test(p) || !/\d/.test(p) ? "Use both letters and numbers."
+  : "";

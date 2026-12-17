@@ -36,7 +36,21 @@ export function ActionForm({ action, children, submit = "Save", className = "a-f
         <button className={confirmText ? "a-btn small danger" : "a-btn"} disabled={pending}>{pending ? "Working…" : submit}</button>
         <span role="status" className={state.error ? "a-error" : "a-ok"}>{state.error ?? state.ok}</span>
       </div>
+      {state.code && <RecoveryCode code={state.code} />}
     </form>
+  );
+}
+
+function RecoveryCode({ code }: { code: string }) {
+  const [copied, setCopied] = useState(false);
+  return (
+    <div className="a-code">
+      <p><strong>Your recovery code. Write it down now — it is shown only once.</strong></p>
+      <output>{code}</output>
+      <button type="button" className="a-btn small ghost" onClick={async () => {
+        try { await navigator.clipboard.writeText(code); setCopied(true); } catch {}
+      }}>{copied ? "Copied" : "Copy"}</button>
+    </div>
   );
 }
 

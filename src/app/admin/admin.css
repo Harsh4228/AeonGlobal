@@ -49,3 +49,13 @@
   .a-size{grid-template-columns:1fr 1fr}
   .a-list li{grid-template-columns:56px minmax(0,1fr)}.a-list form{grid-column:1/-1}
 }
+
+.a-field{margin-bottom:10px}
+.a-field>label{display:block;margin-bottom:4px}
+.a-form .a-field>label{margin-bottom:4px}
+.a-pass{display:flex}
+.a-pass input{flex:1;min-width:0;border-radius:8px 0 0 8px}
+.a-pass button{border:1px solid var(--line);border-left:0;border-radius:0 8px 8px 0;background:#fff;padding:0 14px;font:600 .8rem inherit;cursor:pointer;min-width:64px}
+.a-small{font-size:.8rem;margin-top:4px}
+.a-code{border:2px dashed #c49a55;border-radius:10px;padding:14px;margin-top:10px;background:#fffbeb}
+.a-code output{display:block;font:700 1.15rem ui-monospace,monospace;letter-spacing:.04em;margin:8px 0;word-break:break-all;user-select:all}

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { requireAdmin } from "@/lib/auth";
+import { hasRecoveryCode, requireAdmin } from "@/lib/auth";
 import { getCategories, getEnquiries, getProducts } from "@/lib/data";
 import { cloudinary } from "@/lib/media";
 
@@ -18,6 +18,7 @@ export default async function Dashboard() {
     <>
       <div className="a-head"><h1>Dashboard</h1><Link className="a-btn" href="/admin/products/new">+ Add product</Link></div>
       <div className="a-stats">{stats.map(([label, n, href]) => <Link key={label} href={href} className="a-card"><b>{n}</b>{label}</Link>)}</div>
+      {!(await hasRecoveryCode()) && <p className="a-note">You have no recovery code. <Link href="/admin/settings#recovery">Create one now</Link>, so you can reset a forgotten password.</p>}
       {!cloudinary() && <p className="a-note">Cloudinary is not set up, so photos you upload are saved on this computer. Add your Cloudinary keys to <code>.env.local</code> before putting the site online.</p>}
       {noPhoto.length > 0 && <p className="a-note">Without a photo: {noPhoto.map((p) => <Link key={p.id} href={`/admin/products/${p.id}`}>{p.name} </Link>)}</p>}
       <div className="a-cols">

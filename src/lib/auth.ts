@@ -1,5 +1,5 @@
 import "server-only";
-import { createHmac, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
+import { createHmac, randomBytes, randomInt, scryptSync, timingSafeEqual } from "node:crypto";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getDb, getSetting, setSetting } from "./db";
@@ -28,6 +28,20 @@ export async function checkPassword(password: string) {
   return !!envPassword() && equal(password, envPassword());
 }
 export const savePassword = (password: string) => setSetting("password", hash(password));
+
+// Recovery code: shown once, stored only as a hash, and replaced after every use.
+const plain = (code: string) => code.toUpperCase().replace(/[^A-Z0-9]/g, "");
+export async function newRecoveryCode() {
+  const letters = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // no look-alikes such as 0/O or 1/I
+  const code = Array.from({ length: 20 }, () => letters[randomInt(letters.length)]).join("");
+  await setSetting("recovery", hash(code));
+  return code.match(/.{5}/g)!.join("-");
+}
+export const hasRecoveryCode = async () => !!(await getSetting("recovery"));
+export async function checkRecoveryCode(code: string) {
+  const stored = await getSetting("recovery");
+  return !!stored && equal(hash(plain(code), stored.split(":")[0]), stored);
+}
 
 export async function startSession() {
   const expires = Date.now() + DAYS * 864e5;

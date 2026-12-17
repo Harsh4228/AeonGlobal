@@ -14,6 +14,11 @@ Next.js, MongoDB and (optionally) Cloudinary.
 
 The first visit fills an empty database with the eight catalogue designs. After that, manage everything in the admin panel.
 
+## Forgotten password
+
+Sign-in page → **Forgot password?** → enter the recovery code (created in Admin → Settings).
+If the code is lost too, run `node --env-file=.env.local scripts/reset-admin-password.mjs`.
+
 ## Cloudinary
 
 Put `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET` in `.env.local` and restart.

@@ -1,14 +1,14 @@
 "use server";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { checkPassword, endSession, requireAdmin, savePassword, startSession, tooMany } from "@/lib/auth";
+import { checkPassword, checkRecoveryCode, endSession, newRecoveryCode, requireAdmin, savePassword, startSession, tooMany } from "@/lib/auth";
 import { getCategories, getProducts, getSettings } from "@/lib/data";
 import { getDb, nextId, setSetting } from "@/lib/db";
 import { ownSrc, removeUnused, ticket, type Kind } from "@/lib/media";
 import type { EnquiryStatus, Photo, Settings, Size } from "@/lib/types";
-import { slugify } from "@/lib/util";
+import { passwordProblem, slugify } from "@/lib/util";
 
-export type State = { error?: string; ok?: string };
+export type State = { error?: string; ok?: string; code?: string };
 
 const text = (f: FormData, key: string, max = 200) => String(f.get(key) ?? "").trim().slice(0, max);
 const int = (f: FormData, key: string) => Math.trunc(Number(f.get(key))) || 0;
@@ -200,14 +200,39 @@ export async function saveSettings(_: State, form: FormData): Promise<State> {
   return done();
 }
 
+const newPassword = (form: FormData) => {
+  const next = String(form.get("next") ?? "");
+  const error = passwordProblem(next) || (next !== String(form.get("again") ?? "") ? "The two new passwords do not match." : "");
+  return { next, error };
+};
+
 export async function changePassword(_: State, form: FormData): Promise<State> {
   await requireAdmin();
-  const next = String(form.get("next") ?? "");
   if (await tooMany("password", 8, 15)) return { error: "Too many attempts. Try again later." };
   if (!(await checkPassword(String(form.get("current") ?? "")))) return { error: "The current password is wrong." };
-  if (next.length < 8) return { error: "The new password needs at least 8 characters." };
-  if (next !== String(form.get("again") ?? "")) return { error: "The two new passwords do not match." };
+  const { next, error } = newPassword(form);
+  if (error) return { error };
   await savePassword(next);
   await startSession();
-  return { ok: "Password changed." };
+  return { ok: "Password changed. Other devices are now signed out." };
+}
+
+export async function createRecoveryCode(_: State, form: FormData): Promise<State> {
+  await requireAdmin();
+  if (await tooMany("password", 8, 15)) return { error: "Too many attempts. Try again later." };
+  if (!(await checkPassword(String(form.get("password") ?? "")))) return { error: "The password is wrong." };
+  const code = await newRecoveryCode();
+  revalidatePath("/admin", "layout");
+  return { ok: "New code created. Any older code no longer works.", code };
+}
+
+export async function resetPassword(_: State, form: FormData): Promise<State> {
+  if (await tooMany("recover", 5, 30)) return { error: "Too many attempts. Wait 30 minutes and try again." };
+  const { next, error } = newPassword(form);
+  if (error) return { error };
+  if (!(await checkRecoveryCode(String(form.get("code") ?? "")))) return { error: "That recovery code is not correct." };
+  await savePassword(next);
+  const code = await newRecoveryCode();
+  await startSession();
+  return { ok: "Password reset. You are signed in.", code };
 }

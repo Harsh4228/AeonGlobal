@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useId, useState } from "react";
 import Icon from "@/components/Icon";
 import { passwordProblem } from "@/lib/util";
 
@@ -9,7 +9,7 @@ export default function PasswordField({ label, name, autoComplete, rules, autoFo
   const [show, setShow] = useState(false);
   const [value, setValue] = useState("");
   const [caps, setCaps] = useState(false);
-  const id = `pw-${name}`;
+  const id = useId();
   const problem = rules && value ? passwordProblem(value) : "";
   const score = !value ? 0 : problem ? 1 : value.length >= 12 && /[^a-z0-9]/i.test(value) ? 3 : 2;
   return (

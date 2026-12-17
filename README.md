@@ -14,6 +14,12 @@ Next.js, MongoDB and (optionally) Cloudinary.
 
 The first visit fills an empty database with the eight catalogue designs. After that, manage everything in the admin panel.
 
+## Users
+
+Accounts (user ID and password) are kept in the database and managed in Admin → Users.
+The first one is created automatically: user ID `admin` (or `ADMIN_USERNAME`) with `ADMIN_PASSWORD`.
+After that, changing those settings has no effect.
+
 ## Forgotten password
 
 Sign-in page → **Forgot password?** → enter the recovery code (created in Admin → Settings).

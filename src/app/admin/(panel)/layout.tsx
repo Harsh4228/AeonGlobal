@@ -7,13 +7,13 @@ import { logout } from "../actions";
 
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {
   await connection();
-  await requireAdmin();
+  const me = await requireAdmin();
   const [enquiries, { businessName }] = await Promise.all([getEnquiries(), getSettings()]);
   const fresh = enquiries.filter((e) => e.status === "new").length;
   return (
     <div className="a-shell">
       <nav className="a-nav" aria-label="Admin">
-        <strong>{businessName}<small>Admin panel</small></strong>
+        <strong>{businessName}<small>{me.username}</small></strong>
         <Nav fresh={fresh} />
         <span className="a-spacer" />
         <a href="/" target="_blank"><Icon name="external" size={18} />View website</a>

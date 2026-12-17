@@ -1,9 +1,8 @@
 import { ActionForm } from "@/components/admin/Forms";
-import PasswordField from "@/components/admin/PasswordField";
-import { hasRecoveryCode, requireAdmin } from "@/lib/auth";
+import { requireAdmin } from "@/lib/auth";
 import { getSettings } from "@/lib/data";
 import type { Settings } from "@/lib/types";
-import { changePassword, createRecoveryCode, saveSettings } from "../../actions";
+import { saveSettings } from "../../actions";
 
 const groups: [string, [keyof Settings, string][]][] = [
   ["Business", [["businessName", "Business name"], ["contact", "Contact person"], ["legalName", "Legal name (GST)"], ["gstin", "GSTIN"], ["since", "Since (year)"], ["address", "Address"]]],
@@ -13,7 +12,7 @@ const groups: [string, [keyof Settings, string][]][] = [
 
 export default async function SettingsPage() {
   await requireAdmin();
-  const [settings, recovery] = await Promise.all([getSettings(), hasRecoveryCode()]);
+  const settings = await getSettings();
   return (
     <>
       <h1>Settings</h1>
@@ -25,23 +24,6 @@ export default async function SettingsPage() {
           </section>
         ))}
       </ActionForm>
-      <section className="a-card">
-        <h2>Change password</h2>
-        <ActionForm action={changePassword} submit="Change password">
-          <div className="a-cols">
-            <PasswordField label="Current password" name="current" autoComplete="current-password" />
-            <PasswordField label="New password" name="next" autoComplete="new-password" rules />
-            <PasswordField label="New password again" name="again" autoComplete="new-password" />
-          </div>
-        </ActionForm>
-      </section>
-      <section className="a-card" id="recovery">
-        <h2>Forgot-password recovery code</h2>
-        <p className="a-hint">{recovery ? "A code exists. Create a new one if you lost it." : "No code yet. Create one now, so a forgotten password can be reset."}</p>
-        <ActionForm action={createRecoveryCode} submit={recovery ? "Create a new code" : "Create recovery code"}>
-          <PasswordField label="Your password" name="password" autoComplete="current-password" />
-        </ActionForm>
-      </section>
       <section className="a-card">
         <h2>Backup</h2>
         <p className="a-hint">Downloads all products, categories, colours, enquiries and settings. Photos stay where they are stored.</p>

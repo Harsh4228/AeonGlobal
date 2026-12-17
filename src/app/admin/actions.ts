@@ -1,12 +1,12 @@
 "use server";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { checkPassword, checkRecoveryCode, endSession, newRecoveryCode, requireAdmin, savePassword, startSession, tooMany } from "@/lib/auth";
+import { checkLogin, checkRecoveryCode, cleanUsername, createUser, endSession, findUser, newRecoveryCode, removeUser, renameUser, requireAdmin, savePassword, startSession, tooMany } from "@/lib/auth";
 import { getCategories, getProducts, getSettings } from "@/lib/data";
 import { getDb, nextId, setSetting } from "@/lib/db";
 import { ownSrc, removeUnused, ticket, type Kind } from "@/lib/media";
 import type { EnquiryStatus, Photo, Settings, Size } from "@/lib/types";
-import { passwordProblem, slugify } from "@/lib/util";
+import { passwordProblem, slugify, usernameProblem } from "@/lib/util";
 
 export type State = { error?: string; ok?: string; code?: string };
 
@@ -27,8 +27,9 @@ async function uniqueSlug(collection: "products" | "categories", name: string, i
 
 export async function login(_: State, form: FormData): Promise<State> {
   if (await tooMany("login", 8, 15)) return { error: "Too many attempts. Wait 15 minutes and try again." };
-  if (!(await checkPassword(String(form.get("password") ?? "")))) return { error: "Wrong password." };
-  await startSession();
+  const user = await checkLogin(text(form, "username", 60), String(form.get("password") ?? ""));
+  if (!user) return { error: "Wrong user ID or password." };
+  await startSession(user.id);
   redirect("/admin");
 }
 
@@ -206,33 +207,85 @@ const newPassword = (form: FormData) => {
   return { next, error };
 };
 
-export async function changePassword(_: State, form: FormData): Promise<State> {
-  await requireAdmin();
-  if (await tooMany("password", 8, 15)) return { error: "Too many attempts. Try again later." };
-  if (!(await checkPassword(String(form.get("current") ?? "")))) return { error: "The current password is wrong." };
-  const { next, error } = newPassword(form);
+/** Every account change asks for the signed-in person's own password again. */
+async function confirmed(form: FormData) {
+  const me = await requireAdmin();
+  if (await tooMany("password", 10, 15)) return { me, error: "Too many attempts. Try again later." };
+  const ok = await checkLogin(me.username, String(form.get("current") ?? ""));
+  return { me, error: ok ? "" : "Your current password is wrong." };
+}
+
+export async function changeUsername(_: State, form: FormData): Promise<State> {
+  const { me, error } = await confirmed(form);
   if (error) return { error };
-  await savePassword(next);
-  await startSession();
+  const username = cleanUsername(text(form, "username", 60));
+  const problem = usernameProblem(username);
+  if (problem) return { error: problem };
+  if (!(await renameUser(me.id, username))) return { error: "That user ID is already taken." };
+  revalidatePath("/admin", "layout");
+  return { ok: `Your user ID is now ${username}.` };
+}
+
+export async function changePassword(_: State, form: FormData): Promise<State> {
+  const { me, error } = await confirmed(form);
+  if (error) return { error };
+  const next = newPassword(form);
+  if (next.error) return { error: next.error };
+  await savePassword(me.id, next.next);
+  await startSession(me.id);
   return { ok: "Password changed. Other devices are now signed out." };
 }
 
 export async function createRecoveryCode(_: State, form: FormData): Promise<State> {
-  await requireAdmin();
-  if (await tooMany("password", 8, 15)) return { error: "Too many attempts. Try again later." };
-  if (!(await checkPassword(String(form.get("password") ?? "")))) return { error: "The password is wrong." };
-  const code = await newRecoveryCode();
+  const { me, error } = await confirmed(form);
+  if (error) return { error };
+  const code = await newRecoveryCode(me.id);
   revalidatePath("/admin", "layout");
   return { ok: "New code created. Any older code no longer works.", code };
 }
 
+export async function addUser(_: State, form: FormData): Promise<State> {
+  const { error } = await confirmed(form);
+  if (error) return { error };
+  const username = cleanUsername(text(form, "username", 60));
+  const problem = usernameProblem(username);
+  if (problem) return { error: problem };
+  const next = newPassword(form);
+  if (next.error) return { error: next.error };
+  if (!(await createUser(username, next.next))) return { error: "That user ID is already taken." };
+  revalidatePath("/admin", "layout");
+  return { ok: `Added ${username}.` };
+}
+
+export async function setUserPassword(_: State, form: FormData): Promise<State> {
+  const { me, error } = await confirmed(form);
+  if (error) return { error };
+  const id = int(form, "id");
+  if (id === me.id) return { error: "Use “Change password” for your own account." };
+  const next = newPassword(form);
+  if (next.error) return { error: next.error };
+  await savePassword(id, next.next);
+  return { ok: "New password set. That person is signed out." };
+}
+
+export async function deleteUser(_: State, form: FormData): Promise<State> {
+  const { me, error } = await confirmed(form);
+  if (error) return { error };
+  const id = int(form, "id");
+  if (id === me.id) return { error: "You cannot delete the account you are signed in with." };
+  await removeUser(id);
+  revalidatePath("/admin", "layout");
+  return { ok: "User removed." };
+}
+
 export async function resetPassword(_: State, form: FormData): Promise<State> {
   if (await tooMany("recover", 5, 30)) return { error: "Too many attempts. Wait 30 minutes and try again." };
-  const { next, error } = newPassword(form);
-  if (error) return { error };
-  if (!(await checkRecoveryCode(String(form.get("code") ?? "")))) return { error: "That recovery code is not correct." };
-  await savePassword(next);
-  const code = await newRecoveryCode();
-  await startSession();
+  const next = newPassword(form);
+  if (next.error) return { error: next.error };
+  const user = await findUser(text(form, "username", 60));
+  if (!user || !checkRecoveryCode(user, String(form.get("code") ?? ""))) return { error: "The user ID or recovery code is not correct." };
+  await savePassword(user.id, next.next);
+  const code = await newRecoveryCode(user.id);
+  await startSession(user.id);
   return { ok: "Password reset. You are signed in.", code };
 }

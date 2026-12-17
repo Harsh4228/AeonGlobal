@@ -10,6 +10,7 @@ const items: [string, string, IconName][] = [
   ["/admin/colours", "Colours", "drop"],
   ["/admin/enquiries", "Enquiries", "inbox"],
   ["/admin/settings", "Settings", "sliders"],
+  ["/admin/users", "Users", "users"],
 ];
 
 export default function Nav({ fresh }: { fresh: number }) {

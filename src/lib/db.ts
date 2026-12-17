@@ -15,6 +15,7 @@ async function open() {
   await Promise.all([
     db.collection("products").createIndex({ slug: 1 }, { unique: true }),
     db.collection("categories").createIndex({ slug: 1 }, { unique: true }),
+    db.collection("users").createIndex({ username: 1 }, { unique: true }),
     db.collection("hits").createIndex({ at: 1 }, { expireAfterSeconds: 3600 }),
   ]);
   if (!(await db.collection<Setting>("settings").findOne({ _id: "secret" }))) {

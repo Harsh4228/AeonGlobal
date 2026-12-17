@@ -21,3 +21,6 @@ export const passwordProblem = (p: string) =>
   : p.length > 128 ? "Use 128 characters or fewer."
   : !/[a-z]/i.test(p) || !/\d/.test(p) ? "Use both letters and numbers."
   : "";
+
+export const usernameProblem = (u: string) =>
+  /^[a-z0-9._@-]{3,60}$/.test(u) ? "" : "User ID needs 3 to 60 characters: letters, numbers, dot, dash, underscore or @.";

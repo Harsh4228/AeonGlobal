@@ -2,7 +2,7 @@
 export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export const site = {
-  name: "Prime Technocast",
+  name: "Aeon Global",
   contact: "Parthiv Hirpara",
   legalName: "Parthiv Bharatbhai Hirpara",
   gstin: "24BSZPH0120A1ZA",
@@ -16,7 +16,7 @@ export const site = {
     (process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL
       ? `https://${process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL}`
       : "http://localhost:3000"),
-  catalogue: `${basePath}/prime-technocast-catalogue.pdf`,
+  catalogue: `${basePath}/aeonglobal-catalogue.pdf`,
 };
 
 export const waLink = (text: string) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;

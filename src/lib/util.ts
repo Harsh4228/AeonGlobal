@@ -1,6 +1,7 @@
 import type { Category, Colour, Product, Settings } from "./types";
 
-export const siteUrl = () => process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+export const siteUrl = () =>
+  process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL ? "https://aeonglobal.co.in" : "http://localhost:3000");
 export const waLink = (number: string, text: string) => `https://wa.me/${number.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
 export const swatch = (c: Pick<Colour, "c1" | "c2">) => `linear-gradient(135deg,${c.c1},${c.c2})`;
 export const slugify = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);

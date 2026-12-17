@@ -4,7 +4,7 @@ import { mkdir, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { getDb } from "./db";
 
-const FOLDER = "prime-technocast";
+const FOLDER = "aeonglobal";
 export type Kind = "image" | "pdf";
 export type Ticket = { url: string; fields: Record<string, string> };
 
@@ -76,7 +76,7 @@ export async function removeUnused(candidates: string[]) {
     const publicId = decodeURIComponent(type === "raw" ? rest : rest.replace(/\.\w+$/, ""));
     await fetch(`https://api.cloudinary.com/v1_1/${c.cloud}/${type}/destroy`, {
       method: "POST",
-      body: new URLSearchParams(signed({ public_id: publicId, timestamp: String(Math.floor(Date.now() / 1000)) }, c)),
+      body: new URLSearchParams(signed({ invalidate: "true", public_id: publicId, timestamp: String(Math.floor(Date.now() / 1000)) }, c)),
     }).catch(() => {}); // a leftover file is harmless; a failed save is not
   }
 }

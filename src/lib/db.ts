@@ -9,7 +9,9 @@ async function open() {
   const uri = process.env.MONGODB_URI;
   if (!uri) throw new Error("MONGODB_URI is not set. Copy .env.example to .env.local.");
   const client = await new MongoClient(uri, { serverSelectionTimeoutMS: 8000, ignoreUndefined: true }).connect();
-  const db = client.db();
+  // A connection string without a database name would silently use "test".
+  const named = client.options.dbName && client.options.dbName !== "test" ? client.options.dbName : "aeonglobal";
+  const db = client.db(process.env.MONGODB_DB || named);
   await Promise.all([
     db.collection("products").createIndex({ slug: 1 }, { unique: true }),
     db.collection("categories").createIndex({ slug: 1 }, { unique: true }),

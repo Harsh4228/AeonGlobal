@@ -1,4 +1,4 @@
-# Prime Technocast website and admin panel
+# Aeon Global website and admin panel (aeonglobal.co.in)
 
 Next.js, MongoDB and (optionally) Cloudinary.
 
@@ -24,7 +24,7 @@ For PDF catalogues, allow "PDF and ZIP files delivery" in Cloudinary's security 
 
 Needs a Node.js host (not GitHub Pages) and these settings there:
 
-- `MONGODB_URI` from MongoDB Atlas (with the database name at the end, e.g. `/prime_technocast`)
+- `MONGODB_URI` from MongoDB Atlas (with the database name at the end, e.g. `/aeonglobal`)
 - the three Cloudinary values (required: hosts like Vercel do not keep uploaded files)
 - `ADMIN_PASSWORD`
 - `NEXT_PUBLIC_SITE_URL`, the real address
